@@ -78,17 +78,26 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./skin-v3.css">
 </head>
 <body>
 
-  <header class="app-header">
-    <h1>Markdown＋Mermaid ビューアの使い方</h1>
-    <p class="subtitle">使い方・オフラインでの使い方・書き出し・安全性・ライセンス・よくある質問</p>
+  <header class="v3-head">
+    <a class="v3-logo" href="../">yorozu-craft</a>
+    <div class="yt-search" role="search" data-base="/" data-lazy>
+      <label for="yt-q" class="visually-hidden">何に困っていますか</label>
+      <div class="yt-row"><input id="yt-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="yt-q-list" autocomplete="off" enterkeyhint="go" placeholder="親の医療費が高い、年末調整"><button type="button" class="yt-go">探す</button></div>
+      <ul id="yt-q-list" role="listbox" aria-label="道具の候補" hidden></ul>
+      <p class="yt-status visually-hidden" aria-live="polite"></p>
+      <p class="yt-empty" hidden>見つかりません。<a href="/all/">すべての道具を見る</a></p>
+    </div>
   </header>
 
-  <main class="app-main">
+  <main class="v3-read">
 
-    <p class="card" style="text-align:center"><a href="./">▶ Markdown＋Mermaid ビューアのダウンロードはこちら</a></p>
+    <h1>Markdown＋Mermaid ビューアの使い方</h1>
+    <p class="card"><a href="./">Markdown＋Mermaid ビューアのダウンロードはこちら</a></p>
+    <p class="subtitle"><a href="#howto">使い方</a>・<a href="#offline">オフラインでの使い方</a>・<a href="#export">書き出し</a>・<a href="#safety">安全性</a>・<a href="#licenses">ライセンス</a>・<a href="#faq">よくある質問</a></p>
 
     <article class="card content" id="howto">
       <h2>使い方</h2>
@@ -226,12 +235,12 @@ flowchart TD
         <summary>埋め込んでいるライブラリ</summary>
         <p>md-viewer.html には、次のライブラリをそのまま埋め込んでいます。</p>
         <div class="table-wrap">
-          <table class="tbl">
+          <table class="tbl stack">
             <thead><tr><th>ライブラリ</th><th>バージョン</th><th>ライセンス</th><th>用途</th></tr></thead>
             <tbody>
-              <tr><td>marked</td><td>18.0.14</td><td>MIT</td><td>Markdown を HTML にする</td></tr>
-              <tr><td>mermaid</td><td>12.0.0</td><td>MIT</td><td>図を描く</td></tr>
-              <tr><td>DOMPurify</td><td>3.4.16</td><td>MPL-2.0 または Apache-2.0（Apache-2.0 を選択）</td><td>HTML を無害化する</td></tr>
+              <tr><td>marked</td><td data-l="バージョン">18.0.14</td><td data-l="ライセンス">MIT</td><td data-l="用途">Markdown を HTML にする</td></tr>
+              <tr><td>mermaid</td><td data-l="バージョン">12.0.0</td><td data-l="ライセンス">MIT</td><td data-l="用途">図を描く</td></tr>
+              <tr><td>DOMPurify</td><td data-l="バージョン">3.4.16</td><td data-l="ライセンス">MPL-2.0 または Apache-2.0（Apache-2.0 を選択）</td><td data-l="用途">HTML を無害化する</td></tr>
             </tbody>
           </table>
         </div>
@@ -252,7 +261,7 @@ flowchart TD
 
   </main>
 
-  <footer class="app-footer">
+  <footer class="v3-foot">
     <nav class="footer-nav" aria-label="フッターナビゲーション">
       <ul>
         <li><a href="../">yorozu-craft トップ</a></li>
@@ -265,6 +274,7 @@ flowchart TD
     <p>&copy; 2026 yorozu-craft. All rights reserved.</p>
   </footer>
 
+  <script src="./screen-v3.js"></script>
   <!-- Cloudflare Web Analytics（Cookie を使わないアクセス解析） --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b79bf821e1fd4b6683866d493b1de426"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
