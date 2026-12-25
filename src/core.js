@@ -293,6 +293,14 @@
     return s || fallback || 'document';
   }
 
+  // 開いたファイルの字。BOM があればその文字コード（UTF-16・UTF-8）。無ければ UTF-8、読めなければ Shift_JIS（Windows のメモ帳などで作ったファイル）
+  function decodeText(buf) {
+    var b = new Uint8Array(buf);
+    if (b[0] === 0xFF && b[1] === 0xFE) return new TextDecoder('utf-16le').decode(b);
+    if (b[0] === 0xFE && b[1] === 0xFF) return new TextDecoder('utf-16be').decode(b);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { return new TextDecoder('shift_jis').decode(b); }
+  }
+
   var api = {
     escapeHtml: escapeHtml,
     decodeEntities: decodeEntities,
@@ -307,7 +315,8 @@
     stripScripts: stripScripts,
     buildExportHtml: buildExportHtml,
     safeFileName: safeFileName,
-    autolinkSource: autolinkSource
+    autolinkSource: autolinkSource,
+    decodeText: decodeText
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MdCore = api;

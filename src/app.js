@@ -394,19 +394,12 @@
   }
 
   // ---------- ファイルを開く ----------
-  function decodeText(buf) {
-    // ほとんどは UTF-8。Windows のメモ帳などで作った Shift_JIS のファイルも読めるようにする
-    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf).replace(/^﻿/, ''); } catch (e) { /* 次へ */ }
-    try { return new TextDecoder('shift_jis').decode(buf); } catch (e) { /* 次へ */ }
-    return new TextDecoder('utf-8').decode(buf);
-  }
-
   function openFile(file) {
     if (!file) return;
     if (state.dirty && el.editor.value.trim() && !window.confirm('いま書いている内容を、開くファイルで置き換えます。よろしいですか？')) return;
     file.arrayBuffer().then(function (buf) {
       var name = file.name.replace(/\.(md|markdown|mdown|txt)$/i, '');
-      setText(decodeText(buf), name);
+      setText(Core.decodeText(buf), name);
       toast('「' + file.name + '」を開きました');
     }, function () {
       toast('ファイルを読み込めませんでした');
