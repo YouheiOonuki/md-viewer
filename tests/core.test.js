@@ -181,3 +181,11 @@ test('safeFileName: ファイル名に使えない文字を除く', () => {
   assert.equal(C.safeFileName('   '), 'document');
   assert.equal(C.safeFileName('', '文書'), '文書');
 });
+
+test('decodeText: BOM のある UTF-16・UTF-8 も読む。無ければ UTF-8、だめなら Shift_JIS', () => {
+  const le = Buffer.from('\uFEFF# 見出し\r\nabc', 'utf16le'), be = Buffer.from(le).swap16();
+  const ab = (b) => Uint8Array.from(b).buffer;
+  for (const b of [le, be, Buffer.from('\uFEFF# 見出し\r\nabc'), Buffer.from('# 見出し\r\nabc')]) assert.equal(C.decodeText(ab(b)), '# 見出し\r\nabc');
+  assert.equal(C.decodeText(ab([0x93, 0xfa, 0x96, 0x7b])), '日本');
+  assert.equal(C.decodeText(ab([])), '');
+});

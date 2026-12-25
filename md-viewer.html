@@ -5110,6 +5110,14 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     return s || fallback || 'document';
   }
 
+  // 開いたファイルの字。BOM があればその文字コード（UTF-16・UTF-8）。無ければ UTF-8、読めなければ Shift_JIS（Windows のメモ帳などで作ったファイル）
+  function decodeText(buf) {
+    var b = new Uint8Array(buf);
+    if (b[0] === 0xFF && b[1] === 0xFE) return new TextDecoder('utf-16le').decode(b);
+    if (b[0] === 0xFE && b[1] === 0xFF) return new TextDecoder('utf-16be').decode(b);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { return new TextDecoder('shift_jis').decode(b); }
+  }
+
   var api = {
     escapeHtml: escapeHtml,
     decodeEntities: decodeEntities,
@@ -5124,7 +5132,8 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
     stripScripts: stripScripts,
     buildExportHtml: buildExportHtml,
     safeFileName: safeFileName,
-    autolinkSource: autolinkSource
+    autolinkSource: autolinkSource,
+    decodeText: decodeText
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MdCore = api;
@@ -5528,19 +5537,12 @@ globalThis["mermaid"] = globalThis.__esbuild_esm_mermaid_nm["mermaid"].default;
   }
 
   // ---------- ファイルを開く ----------
-  function decodeText(buf) {
-    // ほとんどは UTF-8。Windows のメモ帳などで作った Shift_JIS のファイルも読めるようにする
-    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf).replace(/^﻿/, ''); } catch (e) { /* 次へ */ }
-    try { return new TextDecoder('shift_jis').decode(buf); } catch (e) { /* 次へ */ }
-    return new TextDecoder('utf-8').decode(buf);
-  }
-
   function openFile(file) {
     if (!file) return;
     if (state.dirty && el.editor.value.trim() && !window.confirm('いま書いている内容を、開くファイルで置き換えます。よろしいですか？')) return;
     file.arrayBuffer().then(function (buf) {
       var name = file.name.replace(/\.(md|markdown|mdown|txt)$/i, '');
-      setText(decodeText(buf), name);
+      setText(Core.decodeText(buf), name);
       toast('「' + file.name + '」を開きました');
     }, function () {
       toast('ファイルを読み込めませんでした');
